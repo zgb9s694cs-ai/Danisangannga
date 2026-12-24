@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Danisa – Ngân nga hương vị Tết</title>
+  <style>
+    :root {
+      --blue: #0d2c6b;
+      --blue-mid: #1a479c;
+      --gold: #e2bd56;
+      --gold-light: #f6df8c;
+      --cream: #fff8e7;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, sans-serif;
+      background: radial-gradient(circle at top, var(--blue-mid), #07193d 75%);
+      color: var(--cream);
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      padding: 20px;
+      text-align: center;
+    }
+    .card {
+      width: 100%;
+      max-width: 410px;
+      background: linear-gradient(180deg, rgba(16, 46, 108, 0.96), rgba(7, 22, 54, 0.98));
+      border: 2px solid var(--gold);
+      border-radius: 26px;
+      padding: 24px 20px;
+      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.45);
+    }
+    .eyebrow {
+      letter-spacing: 2px;
+      color: var(--gold-light);
+      font-size: 12px;
+      font-weight: 700;
+    }
+    h1 { margin: 6px 0 16px; font-size: 1.35rem; }
+    .tin {
+      width: 224px;
+      height: 224px;
+      margin: 10px auto 16px;
+      border-radius: 50%;
+      position: relative;
+      background:
+        radial-gradient(circle at 30% 25%, rgba(255,255,255,0.22), transparent 42%),
+        conic-gradient(from 0deg, #1b4ea8, #0e2e6e, #245ec4, #0b2354, #1b4ea8);
+      border: 7px solid var(--gold);
+      box-shadow:
+        inset 0 0 0 4px #091d47,
+        inset 0 0 0 6px rgba(246, 223, 140, 0.75),
+        0 14px 28px rgba(0, 0, 0, 0.45);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      cursor: pointer;
+      user-select: none;
+      -webkit-tap-highlight-color: transparent;
+      transition: transform 0.25s ease;
+    }
+    .tin::before {
+      content: "";
+      position: absolute;
+      inset: 12px;
+      border-radius: 50%;
+      border: 1.5px dashed rgba(246, 223, 140, 0.75);
+      pointer-events: none;
+    }
+    .tin:active { transform: scale(0.96); }
+    .tin-badge {
+      background: rgba(9, 25, 62, 0.75);
+      border: 1px solid rgba(246, 223, 140, 0.7);
+      color: var(--gold-light);
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 1.2px;
+      padding: 3px 10px;
+      border-radius: 999px;
+      text-transform: uppercase;
+    }
+    .tin-title { font-size: 1.25rem; font-weight: 800; color: #fff; }
+    .tin-sound { font-size: 1rem; color: var(--gold-light); font-weight: 600; }
+    .btn {
+      background: linear-gradient(180deg, var(--gold-light), var(--gold));
+      color: #091b42;
+      border: none;
+      border-radius: 999px;
+      padding: 11px 18px;
+      font-weight: 700;
+      font-size: 0.95rem;
+      cursor: pointer;
+      margin: 5px;
+    }
+    .btn.ghost {
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--cream);
+      border: 1px solid var(--gold);
+    }
+    .stage { display: none; margin-top: 10px; }
+    .stage.active { display: block; animation: popIn 0.45s cubic-bezier(0.2, 0.9, 0.3, 1.15); }
+    @keyframes popIn {
+      0% { opacity: 0; transform: scale(0.72) translateY(14px); }
+      100% { opacity: 1; transform: scale(1) translateY(0); }
+    }
+    .photo-wrap {
+      width: 214px;
+      height: 214px;
+      margin: 0 auto 12px;
+      border-radius: 22px;
+      border: 3px solid var(--gold);
+      overflow: hidden;
+      background: #133575;
+    }
+    .photo-wrap video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .wish {
+      font-size: 1.05rem;
+      line-height: 1.55;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(226, 189, 86, 0.55);
+      padding: 16px;
+      border-radius: 16px;
+      margin: 12px 0 10px;
+    }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <div class="eyebrow">DANISA • TẾT 2027</div>
+    <h1>Ngân nga hương vị Tết</h1>
+
+    <div id="boxView">
+      <div id="tin" class="tin" role="button" tabindex="0" aria-label="Chạm mở nắp hộp bánh">
+        <span class="tin-badge">Royal Dansk Tin</span>
+        <span class="tin-title">Chạm mở nắp</span>
+        <span class="tin-sound">“Tách” ♪</span>
+      </div>
+      <button id="openBtn" class="btn" type="button">Mở hộp ngay</button>
+    </div>
+
+    <section id="teacherStage" class="stage">
+      <div class="photo-wrap">
+        <video
+          id="teacherVideo"
+          src="teacher-video.mp4"
+          playsinline
+          webkit-playsinline
+          controls
+          muted
+          preload="metadata"
+        ></video>
+      </div>
+      <div style="color:var(--gold-light);font-weight:700;margin-bottom:8px;">Gửi lời tri ân đầu xuân</div>
+      <button id="toggleSoundBtn" class="btn ghost" type="button">Bật tiếng video</button>
+      <button id="toWishBtn" class="btn" type="button">Xem lời chúc ngay</button>
+    </section>
+
+    <section id="wishStage" class="stage">
+      <div id="wishText" class="wish"></div>
+      <button id="nextWishBtn" class="btn" type="button">Đổi lời chúc khác</button>
+      <button id="backTeacherBtn" class="btn ghost" type="button">Xem lại video cô</button>
+      <button id="resetBtn" class="btn ghost" type="button">Đóng hộp</button>
+    </section>
+  </main>
+
+  <script>
+    const wishes = [
+      "Chúc cô năm mới an khang, rạng rỡ và luôn ngập tràn niềm vui sum vầy.",
+      "Kính chúc cô một năm 2027 bình an, nhiều sức khỏe và trọn vẹn yêu thương.",
+      "Mở nắp xanh, bật giai điệu Tết — chúc cô vạn sự hanh thông, viên mãn.",
+      "Chúc cô mỗi ngày lên lớp đều nhẹ nhàng, nhiều cảm hứng và rộn ràng tiếng cười."
+    ];
+
+    const video = document.getElementById("teacherVideo");
+    const toggleSoundBtn = document.getElementById("toggleSoundBtn");
+
+    function syncSoundButton() {
+      if (!video || !toggleSoundBtn) return;
+      toggleSoundBtn.textContent = video.muted ? "Bật tiếng video" : "Tắt tiếng video";
+    }
+
+    function playPop() {
+      try {
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        if (!AudioCtx) return;
+        const ctx = new AudioCtx();
+        const now = ctx.currentTime;
+
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = "triangle";
+        osc.frequency.setValueAtTime(1100, now);
+        osc.frequency.exponentialRampToValueAtTime(160, now + 0.08);
+        gain.gain.setValueAtTime(0.4, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.12);
+        osc.connect(gain).connect(ctx.destination);
+        osc.start(now);
+        osc.stop(now + 0.13);
+
+        [523.25, 659.25, 783.99].forEach((freq, i) => {
+          const nOsc = ctx.createOscillator();
+          const nGain = ctx.createGain();
+          nOsc.type = "sine";
+          nOsc.frequency.setValueAtTime(freq, now + 0.22 + i * 0.09);
+          nGain.gain.setValueAtTime(0.08, now + 0.22 + i * 0.09);
+          nGain.gain.exponentialRampToValueAtTime(0.001, now + 0.22 + i * 0.09 + 0.45);
+          nOsc.connect(nGain).connect(ctx.destination);
+          nOsc.start(now + 0.22 + i * 0.09);
+          nOsc.stop(now + 0.22 + i * 0.09 + 0.46);
+        });
+      } catch (e) {}
+    }
+
+    function showWish() {
+      if (video) {
+        video.pause();
+      }
+      document.getElementById("teacherStage").classList.remove("active");
+      document.getElementById("wishStage").classList.add("active");
+      document.getElementById("wishText").textContent = wishes[Math.floor(Math.random() * wishes.length)];
+    }
+
+    function openBox() {
+      playPop();
+      document.getElementById("boxView").style.display = "none";
+      document.getElementById("wishStage").classList.remove("active");
+      document.getElementById("teacherStage").classList.add("active");
+
+      if (video) {
+        video.muted = true;
+        syncSoundButton();
+        video.load();
+        video.currentTime = 0;
+        video.onended = showWish;
+        video.play().catch(() => {});
+      }
+    }
+
+    if (toggleSoundBtn && video) {
+      toggleSoundBtn.addEventListener("click", () => {
+        video.muted = !video.muted;
+        syncSoundButton();
+        if (video.paused) {
+          video.play().catch(() => {});
+        }
+      });
+    }
+
+    document.getElementById("tin").addEventListener("click", openBox);
+    document.getElementById("openBtn").addEventListener("click", openBox);
+    document.getElementById("toWishBtn").addEventListener("click", showWish);
+    document.getElementById("nextWishBtn").addEventListener("click", showWish);
+    document.getElementById("backTeacherBtn").addEventListener("click", () => {
+      document.getElementById("wishStage").classList.remove("active");
+      document.getElementById("teacherStage").classList.add("active");
+      if (video) {
+        video.currentTime = 0;
+        video.onended = showWish;
+        video.play().catch(() => {});
+      }
+    });
+    document.getElementById("resetBtn").addEventListener("click", () => {
+      if (video) {
+        video.pause();
+        video.currentTime = 0;
+      }
+      document.getElementById("teacherStage").classList.remove("active");
+      document.getElementById("wishStage").classList.remove("active");
+      document.getElementById("boxView").style.display = "block";
+    });
+  </script>
+</body>
+</html>
